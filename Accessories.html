@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UChic - Garment Trims & Embellishments</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        * {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.2px;
+        }
+        body {
+            background: blanchedalmond;
+            color: #2b2b2b;
+        }
+        .serif-font {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .section-padding {
+            padding: 75px 0;
+        }
+        .text-babypink {
+            color: #f4acb7 !important;
+        }
+        .bg-babypink {
+            background-color: #f4acb7 !important;
+        }
+        .navbar-nav a {
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #333 !important;
+            transition: color 0.3s ease;
+        }
+        .navbar-nav a:hover, .navbar-nav a.active {
+            color: #f4acb7 !important;
+        }
+        .navbar-light .navbar-brand {
+            color: #111;
+            font-size: 26px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 3px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .cart-nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            color: #333 !important;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+        .cart-badge {
+            background-color: #f4acb7;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 50%;
+            padding: 2px 6px;
+            margin-left: 4px;
+        }
+        .carousel-item {
+            height: 75vh;
+            min-height: 380px;
+            overflow: hidden;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: brightness(0.9);
+        }
+        .carousel-inner::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: rgba(20, 15, 20, 0.4);
+            z-index: 1;
+        }
+        .carousel-caption {
+            bottom: 160px;
+            z-index: 2;
+        }
+        .carousel-caption h5 {
+            font-size: 48px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            font-family: cursive;
+        }
+        .carousel-caption p {
+            width: 55%;
+            margin: auto;
+            font-size: 17px;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-family: cursive;
+        }
+        .trim-card {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(244, 172, 183, 0.25);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .trim-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(244, 172, 183, 0.28);
+        }
+        .trim-img-wrap {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        .trim-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .trim-card:hover .trim-img-wrap img {
+            transform: scale(1.06);
+        }
+        .vibe-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #2b2b2b;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .price-badge {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            background: #2b2b2b;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .tag-badge {
+            background: rgba(244, 172, 183, 0.2);
+            color: #d8697a;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .pairing-box {
+            font-size: 13px;
+            color: #555;
+            border-top: 1px solid rgba(244, 172, 183, 0.25);
+            padding-top: 12px;
+            margin-top: auto;
+        }
+        .btn-babypink {
+            background-color: #f4acb7;
+            color: #ffffff;
+            border: none;
+            font-weight: 600;
+            border-radius: 30px;
+            padding: 10px 24px;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 18px rgba(244, 172, 183, 0.35);
+        }
+        .btn-babypink:hover {
+            background-color: #e895a2;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Floating Custom Order Selection Box */
+        .order-popup-box {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 360px;
+            max-width: calc(100vw - 32px);
+            background: #ffffff;
+            border: 2px solid #f4acb7;
+            border-radius: 20px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+            z-index: 1055;
+            display: none;
+            overflow: hidden;
+            animation: slideUpBox 0.3s ease;
+        }
+        @keyframes slideUpBox {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .order-popup-header {
+            background: #f4acb7;
+            color: #fff;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .order-popup-body {
+            padding: 16px 18px;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+        .order-popup-footer {
+            background: #fff8f9;
+            padding: 14px 18px;
+            border-top: 1px solid rgba(244, 172, 183, 0.3);
+        }
+
+        @media only screen and (max-width: 767px) {
+            .navbar-nav { text-align: center; padding: 15px 0; }
+            .carousel-caption { bottom: 90px; }
+            .carousel-caption h5 { font-size: 26px; letter-spacing: 2px; }
+            .carousel-caption p { width: 100%; font-size: 13px; }
+        }   
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand" href="Index.html"><span class="text-babypink">U</span>Chic</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="Index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Fabric.html">Fabrics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Design.html">Design</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="Accessories.html">Accessories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="cart-nav-link" href="Cart.html" title="View Custom Order Cart">
+                            <i class="bi bi-bag-heart-fill fs-5"></i>
+                            <span class="cart-badge" id="nav-cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="home" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#home" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#home" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#home" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="img/bg1 (2).jfif" class="d-block w-100" alt="Tailoring Showcase 1">
+                <div class="carousel-caption">
+                    <h5>Figure out</h5>
+                    <p>how special you are</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="img/bg2.jfif" class="d-block w-100" alt="Tailoring Showcase 2">
+                <div class="carousel-caption">
+                    <h5>Outfit Loud</h5>
+                    <p>Confidence Louder</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="img/bg3.jfif" class="d-block w-100" alt="Tailoring Showcase 3">
+                <div class="carousel-caption">
+                    <h5>Elegance is an attitude</h5>
+                    <p>Expressing your individuality through bespoke custom fashion.</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#home" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#home" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="tag-badge mb-2 d-inline-block">Step 3: Customize Your Stitch</span>
+                <h2 class="serif-font display-5">Curated Outfit Embellishments</h2>
+                <p class="text-muted fw-light">Select the cute, clean, and elegant finishing details to be sewn onto your custom piece.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Accessory 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="trim-card">
+                        <div class="trim-img-wrap">
+                            <img src="img/pearlbut.jpg" alt="Faux-Pearl Dome Buttons">
+                            <span class="vibe-badge">Elegant & Timeless</span>
+                            <span class="price-badge">$8.00</span>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="tag-badge">Buttons</span>
+                                <span class="fw-bold text-dark">$8.00</span>
+                            </div>
+                            <h4 class="serif-font fs-3 mb-2">Faux-Pearl Shank Buttons</h4>
+                            <p class="text-secondary small fw-light mb-3">
+                                Smooth, creamy dome buttons with a soft iridescent glow and hidden metal shank. They sit neatly along plackets and cuffs like tiny drops of jewelry.
+                            </p>
+                            <div class="pairing-box">
+                                <div class="mb-1"><strong>Best Fabrics:</strong> Mulberry Silk Satin, Velvet & Organza</div>
+                                <div class="mb-3"><strong>Placement:</strong> Front bodices, sleeve cuffs, back keyholes</div>
+                                <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Faux-Pearl Shank Buttons', 8, 'Accessory', 'img/pearlbut.jpg', 1)">
+                                    Select for Custom Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessory 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="trim-card">
+                        <div class="trim-img-wrap">
+                            <img src="img/ribbon bows.jpg" alt="Mini Satin Ribbon Bows">
+                            <span class="vibe-badge">Cute & Coquette</span>
+                            <span class="price-badge">$6.50</span>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="tag-badge">Sew-On Bows</span>
+                                <span class="fw-bold text-dark">$6.50</span>
+                            </div>
+                            <h4 class="serif-font fs-3 mb-2">Dainty Satin Ribbon Bows</h4>
+                            <p class="text-secondary small fw-light mb-3">
+                                Petite, hand-tied double-face satin bows stitched securely onto your garment. Available in baby pink, cream, white, or custom-dyed to match your dress.
+                            </p>
+                            <div class="pairing-box">
+                                <div class="mb-1"><strong>Best Fabrics:</strong> Cotton Poplin, Sheer Organza & Chiffon</div>
+                                <div class="mb-3"><strong>Placement:</strong> Center bust, shoulder straps, tiered hems</div>
+                                <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Dainty Satin Ribbon Bows', 6.5, 'Accessory', 'img/ribbon bows.jpg', 1)">
+                                    Select for Custom Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessory 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="trim-card">
+                        <div class="trim-img-wrap">
+                            <img src="img/piping.jpg" alt="Micro-Crystal & Sequin Trim">
+                            <span class="vibe-badge">Sparkly & Chic</span>
+                            <span class="price-badge">$14.00</span>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="tag-badge">Glitter & Shine</span>
+                                <span class="fw-bold text-dark">$14.00</span>
+                            </div>
+                            <h4 class="serif-font fs-3 mb-2">Micro-Crystal & Shimmer Piping</h4>
+                            <p class="text-secondary small fw-light mb-3">
+                                Fine, lightweight rows of clear glass rhinestones and mini iridescent sequins that catch evening light cleanly without adding bulk or scratchiness.
+                            </p>
+                            <div class="pairing-box">
+                                <div class="mb-1"><strong>Best Fabrics:</strong> Mulberry Silk Satin, Velvet & Chiffon</div>
+                                <div class="mb-3"><strong>Placement:</strong> Waistbands, square necklines, spaghetti straps</div>
+                                <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Micro-Crystal & Shimmer Piping', 14, 'Accessory', 'img/piping.jpg', 2)">
+                                    Select for Custom Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessory 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="trim-card">
+                        <div class="trim-img-wrap">
+                            <img src="img/lace.jpg" alt="Scalloped French Lace Edging">
+                            <span class="vibe-badge">Adorable & Soft</span>
+                            <span class="price-badge">$12.00</span>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="tag-badge">Lace Borders</span>
+                                <span class="fw-bold text-dark">$12.00</span>
+                            </div>
+                            <h4 class="serif-font fs-3 mb-2">Scalloped Chantilly & Eyelet Lace</h4>
+                            <p class="text-secondary small fw-light mb-3">
+                                Whisper-soft floral lace and crisp cotton eyelet borders sewn delicately along edges to create a romantic, storybook finish.
+                            </p>
+                            <div class="pairing-box">
+                                <div class="mb-1"><strong>Best Fabrics:</strong> French Linen, Cotton Poplin & Silk Satin</div>
+                                <div class="mb-3"><strong>Placement:</strong> Sweetheart necklines, puff sleeves, skirt hems</div>
+                                <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Scalloped Chantilly & Eyelet Lace', 12, 'Accessory', 'img/lace.jpg', 1)">
+                                    Select for Custom Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessory 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="trim-card">
+                        <div class="trim-img-wrap">
+                            <img src="img/fabric.jpg" alt="Self-Fabric Covered Buttons">
+                            <span class="vibe-badge">Clean & Seamless</span>
+                            <span class="price-badge">$10.00</span>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="tag-badge">Custom Buttons</span>
+                                <span class="fw-bold text-dark">$10.00</span>
+                            </div>
+                            <h4 class="serif-font fs-3 mb-2">Self-Fabric Covered Buttons</h4>
+                            <p class="text-secondary small fw-light mb-3">
+                                Neat, rounded buttons hand-wrapped in the exact same textile as your dress for a cohesive, ultra-clean designer couture look.
+                            </p>
+                            <div class="pairing-box">
+                                <div class="mb-1"><strong>Best Fabrics:</strong> All UChic Fabrics (Silk, Linen, Velvet, Cotton)</div>
+                                <div class="mb-3"><strong>Placement:</strong> Bridal-style back rows, corset fronts, cuffs</div>
+                                <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('Self-Fabric Covered Buttons', 10, 'Accessory', 'img/fabric.jpg', 1)">
+                                    Select for Custom Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessory 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="trim-card">
+                        <div class="trim-img-wrap">
+                            <img src="img/organza.jpg" alt="3D Organza Petals">
+                            <span class="vibe-badge">Fairy & Dreamy</span>
+                            <span class="price-badge">$16.00</span>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="tag-badge">Appliqués</span>
+                                <span class="fw-bold text-dark">$16.00</span>
+                            </div>
+                            <h4 class="serif-font fs-3 mb-2">3D Organza Petals & Seed Pearls</h4>
+                            <p class="text-secondary small fw-light mb-3">
+                                Delicate sheer blossoms stitched with tiny seed-pearl centers, scattered softly across bodices or sleeves for an ethereal, fairy-tale texture.
+                            </p>
+                            <div class="pairing-box">
+                                <div class="mb-1"><strong>Best Fabrics:</strong> Sheer Silk Organza & Georgette Chiffon</div>
+                                <div class="mb-3"><strong>Placement:</strong> Sheer sleeves, corsets, waistlines</div>
+                                <button type="button" class="btn btn-babypink w-100" onclick="selectCustomItem('3D Organza Petals & Seed Pearls', 16, 'Accessory', 'img/organza.jpg', 2)">
+                                    Select for Custom Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Custom Accessory Upload Box (Put right after the </div> of <div class="row g-4">) -->
+            <div class="row justify-content-center mt-5">
+                <div class="col-lg-8">
+                    <div class="trim-card p-4 p-md-5">
+                        <div class="row align-items-center g-4">
+                            <div class="col-md-5 text-center">
+                                <div class="border border-2 rounded-4 d-flex flex-column align-items-center justify-content-center bg-light overflow-hidden" style="height: 220px; border-style: dashed !important; border-color: #f4acb7 !important;" id="accessoryPreviewBox">
+                                    <i class="bi bi-cloud-arrow-up text-babypink" style="font-size: 40px;"></i>
+                                    <span class="small text-muted mt-2 px-2">Upload lace, button, or trim photo</span>
+                                </div>
+                            </div>
+                            <div class="col-md-7">
+                                <span class="tag-badge mb-2 d-inline-block">Custom Embellishment</span>
+                                <h3 class="serif-font fs-2 mb-2">Upload Custom Trim / Accessory</h3>
+                                <p class="text-secondary small fw-light mb-3">
+                                    Want a specific bow style, brooch, or lace border? Upload a reference photo so our tailors can match it.
+                                </p>
+                                <div class="mb-2">
+                                    <input type="file" class="form-control form-control-sm rounded-pill" id="customAccessoryFile" accept="image/*" onchange="previewUpload(this, 'accessoryPreviewBox', 'accessoryUploadedData')">
+                                </div>
+                                <div class="mb-3">
+                                    <input type="text" class="form-control form-control-sm rounded-pill" id="customAccessoryName" placeholder="Trim description (e.g., Velvet Ribbon Bow)">
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="small text-muted fw-semibold">Custom Trim Est. Price:</span>
+                                    <span class="fw-bold text-dark">$15.00</span>
+                                </div>
+                                <button type="button" class="btn btn-babypink w-100" onclick="addUploadedItem('Accessory', 'customAccessoryName', 'accessoryUploadedData', 15, 2)">
+                                    Select for Custom Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white text-center">
+        <div class="container">
+            <span class="tag-badge mb-2 d-inline-block">Mix & Match</span>
+            <h3 class="serif-font display-6 mb-3">Ready to Review Your Full Custom Order?</h3>
+            <p class="text-muted fw-light mx-auto mb-4" style="max-width: 580px;">
+                Check your complete selection of fabrics, silhouette designs, and embellishments along with estimated tailoring waiting time in your cart.
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="Fabric.html" class="btn btn-outline-secondary rounded-pill px-4 py-2 text-uppercase small fw-semibold">Browse Fabrics</a>
+                <a href="Design.html" class="btn btn-outline-secondary rounded-pill px-4 py-2 text-uppercase small fw-semibold">Browse Designs</a>
+                <a href="Cart.html" class="btn btn-babypink">Go to Shopping Cart</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 text-center bg-dark text-light">
+        <div class="container">
+            <p class="mb-0 small tracking-wider">&copy; UChic - Bespoke Online Tailoring. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Live Custom Order Box -->
+    <div class="order-popup-box" id="customOrderBox">
+        <div class="order-popup-header">
+            <span class="fw-bold small text-uppercase"><i class="bi bi-bag-check-fill me-2"></i>Custom Order Selection</span>
+            <button type="button" class="btn-close btn-close-white btn-sm" onclick="closeOrderBox()" aria-label="Close"></button>
+        </div>
+        <div class="order-popup-body" id="orderBoxItems"></div>
+        <div class="order-popup-footer">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small text-muted fw-semibold">Total Amount:</span>
+                <span class="fs-5 fw-bold text-dark" id="orderBoxTotal">$0.00</span>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill w-50 fw-semibold" onclick="closeOrderBox()">Keep Shopping</button>
+                <a href="Cart.html" class="btn btn-babypink btn-sm w-50">View Cart</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function getCart() {
+            return JSON.parse(localStorage.getItem('uchic_custom_cart')) || [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('uchic_custom_cart', JSON.stringify(cart));
+            updateNavCount();
+        }
+
+        function updateNavCount() {
+            const cart = getCart();
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('nav-cart-count').textContent = totalQty;
+        }
+
+        function selectCustomItem(name, price, category, img, waitDays) {
+            let cart = getCart();
+            const existingIndex = cart.findIndex(item => item.name === name && item.category === category);
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({ name, price, category, img, waitDays, qty: 1 });
+            }
+            saveCart(cart);
+            renderOrderBox();
+        }
+
+        function renderOrderBox() {
+            const cart = getCart();
+            const container = document.getElementById('orderBoxItems');
+            const totalEl = document.getElementById('orderBoxTotal');
+            container.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                container.innerHTML += `
+                    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                        <div>
+                            <div class="fw-semibold small text-dark">${item.name} <span class="text-muted">x${item.qty}</span></div>
+                            <span class="badge bg-light text-secondary border" style="font-size:10px;">${item.category}</span>
+                        </div>
+                        <div class="fw-bold small text-dark">$${itemTotal.toFixed(2)}</div>
+                    </div>
+                `;
+            });
+
+            totalEl.textContent = '$' + total.toFixed(2);
+            document.getElementById('customOrderBox').style.display = 'block';
+        }
+
+        function closeOrderBox() {
+            document.getElementById('customOrderBox').style.display = 'none';
+        }
+
+        document.addEventListener('DOMContentLoaded', updateNavCount);
+    </script>
+
+    <script>
+    let accessoryUploadedData = 'img/ribbon bows.jpg';
+
+    function getCart() {
+        try {
+            return JSON.parse(localStorage.getItem('uchic_custom_cart')) || [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveCart(cart) {
+        try {
+            localStorage.setItem('uchic_custom_cart', JSON.stringify(cart));
+        } catch (e) {
+            alert("Photo is too large! Try a smaller image.");
+        }
+        updateNavCount();
+    }
+
+    function updateNavCount() {
+        const cart = getCart();
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        const badge = document.getElementById('nav-cart-count');
+        if (badge) badge.textContent = totalQty;
+    }
+
+    function selectCustomItem(name, price, category, img, waitDays) {
+        let cart = getCart();
+        const existingIndex = cart.findIndex(item => item.name === name && item.category === category);
+        if (existingIndex > -1) {
+            cart[existingIndex].qty += 1;
+        } else {
+            cart.push({ name, price, category, img, waitDays, qty: 1 });
+        }
+        saveCart(cart);
+        renderOrderBox();
+    }
+
+    function previewUpload(input, previewBoxId) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const scale = Math.min(300 / img.width, 1);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    accessoryUploadedData = canvas.toDataURL('image/jpeg', 0.7);
+                    document.getElementById(previewBoxId).innerHTML = `<img src="${accessoryUploadedData}" style="width:100%; height:100%; object-fit:cover;" alt="Uploaded Preview">`;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function addUploadedItem(category, nameInputId, imgDataVar, price, waitDays) {
+        const customLabel = document.getElementById(nameInputId).value.trim() || 'Custom Uploaded Accessory';
+        selectCustomItem(`Uploaded: ${customLabel}`, price, category, accessoryUploadedData, waitDays);
+    }
+
+    function renderOrderBox() {
+        const cart = getCart();
+        const container = document.getElementById('orderBoxItems');
+        const totalEl = document.getElementById('orderBoxTotal');
+        container.innerHTML = '';
+        let total = 0;
+
+        cart.forEach(item => {
+            const itemTotal = item.price * item.qty;
+            total += itemTotal;
+            container.innerHTML += `
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                    <div>
+                        <div class="fw-semibold small text-dark">${item.name} <span class="text-muted">x${item.qty}</span></div>
+                        <span class="badge bg-light text-secondary border" style="font-size:10px;">${item.category}</span>
+                    </div>
+                    <div class="fw-bold small text-dark">$${itemTotal.toFixed(2)}</div>
+                </div>
+            `;
+        });
+
+        totalEl.textContent = '$' + total.toFixed(2);
+        document.getElementById('customOrderBox').style.display = 'block';
+    }
+
+    function closeOrderBox() {
+        document.getElementById('customOrderBox').style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', updateNavCount);
+</script>
+
+<script>
+    let currentUploadedData = 'img/pic.jfif';
+
+    // Load cart from URL first (for phone file:// browsing), fallback to localStorage
+    function getCart() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const urlCart = params.get('cart');
+            if (urlCart) {
+                const decoded = JSON.parse(decodeURIComponent(urlCart));
+                try { localStorage.setItem('uchic_custom_cart', JSON.stringify(decoded)); } catch(e) {}
+                return decoded;
+            }
+            return JSON.parse(localStorage.getItem('uchic_custom_cart')) || [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveCart(cart) {
+        try {
+            localStorage.setItem('uchic_custom_cart', JSON.stringify(cart));
+        } catch (e) {}
+        updateNavCount();
+        syncLinksWithCart();
+    }
+
+    // Automatically attach cart data to all internal links so phone browsers keep your order!
+    function syncLinksWithCart() {
+        const cart = getCart();
+        // Strip heavy base64 images from URL parameter so URL stays short and fast on phones
+        const lightCart = cart.map(item => ({
+            name: item.name,
+            price: item.price,
+            category: item.category,
+            img: item.img && item.img.startsWith('data:') ? 'img/pic.jfif' : item.img,
+            waitDays: item.waitDays,
+            qty: item.qty
+        }));
+        const encoded = encodeURIComponent(JSON.stringify(lightCart));
+
+        document.querySelectorAll('a[href]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && (href.includes('.html')) && !href.startsWith('http')) {
+                const baseHref = href.split('?')[0].split('#')[0];
+                const hash = href.includes('#') ? '#' + href.split('#')[1] : '';
+                link.setAttribute('href', `${baseHref}?cart=${encoded}${hash}`);
+            }
+        });
+    }
+
+    function updateNavCount() {
+        const cart = getCart();
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        const badge = document.getElementById('nav-cart-count');
+        if (badge) badge.textContent = totalQty;
+    }
+
+    function selectCustomItem(name, price, category, img, waitDays) {
+        let cart = getCart();
+        const existingIndex = cart.findIndex(item => item.name === name && item.category === category);
+        if (existingIndex > -1) {
+            cart[existingIndex].qty += 1;
+        } else {
+            cart.push({ name, price, category, img, waitDays, qty: 1 });
+        }
+        saveCart(cart);
+        renderOrderBox();
+    }
+
+    function selectDesignItem(baseName, price, img, waitDays, selectId) {
+        const selectEl = document.getElementById(selectId);
+        const chosenOption = selectEl ? selectEl.value : 'Standard';
+        const fullName = `${baseName} (${chosenOption})`;
+        selectCustomItem(fullName, price, 'Design', img, waitDays);
+    }
+
+    function previewUpload(input, previewBoxId) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentUploadedData = e.target.result;
+                const box = document.getElementById(previewBoxId);
+                if (box) {
+                    box.innerHTML = `<img src="${currentUploadedData}" style="width:100%; height:100%; object-fit:cover;" alt="Preview">`;
+                }
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function previewDesignUpload(input) {
+        previewUpload(input, 'designPreviewBox');
+    }
+
+    function addUploadedItem(category, nameInputId, imgDataVar, price, waitDays) {
+        const inputEl = document.getElementById(nameInputId);
+        const customLabel = (inputEl && inputEl.value.trim()) ? inputEl.value.trim() : `Custom Uploaded ${category}`;
+        selectCustomItem(`Uploaded: ${customLabel}`, price, category, currentUploadedData, waitDays);
+    }
+
+    function addUploadedDesign() {
+        const nameEl = document.getElementById('customDesignName');
+        const customLabel = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : 'Custom Uploaded Design';
+        const complexitySelect = document.getElementById('customDesignComplexity');
+        const price = complexitySelect ? parseFloat(complexitySelect.value) : 70;
+        const waitDays = price === 70 ? 6 : (price === 90 ? 8 : 7);
+        selectCustomItem(`Uploaded Design: ${customLabel}`, price, 'Design', currentUploadedData, waitDays);
+    }
+
+    function renderOrderBox() {
+        const box = document.getElementById('customOrderBox');
+        const container = document.getElementById('orderBoxItems');
+        const totalEl = document.getElementById('orderBoxTotal');
+        if (!box || !container || !totalEl) return;
+
+        const cart = getCart();
+        container.innerHTML = '';
+        let total = 0;
+
+        cart.forEach(item => {
+            const itemTotal = item.price * item.qty;
+            total += itemTotal;
+            container.innerHTML += `
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                    <div>
+                        <div class="fw-semibold small text-dark">${item.name} <span class="text-muted">x${item.qty}</span></div>
+                        <span class="badge bg-light text-secondary border" style="font-size:10px;">${item.category}</span>
+                    </div>
+                    <div class="fw-bold small text-dark">$${itemTotal.toFixed(2)}</div>
+                </div>
+            `;
+        });
+
+        totalEl.textContent = '$' + total.toFixed(2);
+        box.style.display = 'block';
+    }
+
+    function closeOrderBox() {
+        const box = document.getElementById('customOrderBox');
+        if (box) box.style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        updateNavCount();
+        syncLinksWithCart();
+    });
+</script>
+</body>
+</html>

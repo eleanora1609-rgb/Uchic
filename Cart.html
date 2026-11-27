@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UChic - Custom Order Shopping Cart</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        * {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.2px;
+        }
+        body {
+            background: blanchedalmond;
+            color: #2b2b2b;
+            padding-top: 90px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .serif-font {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .text-babypink {
+            color: #f4acb7 !important;
+        }
+        .bg-babypink {
+            background-color: #f4acb7 !important;
+        }
+        .navbar-nav a {
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #333 !important;
+            transition: color 0.3s ease;
+        }
+        .navbar-nav a:hover, .navbar-nav a.active {
+            color: #f4acb7 !important;
+        }
+        .navbar-light .navbar-brand {
+            color: #111;
+            font-size: 26px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 3px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .cart-nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            color: #f4acb7 !important;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+        .cart-badge {
+            background-color: #f4acb7;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 50%;
+            padding: 2px 6px;
+            margin-left: 4px;
+        }
+        .card-custom {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(244, 172, 183, 0.3);
+            border-radius: 20px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+        }
+        .tag-badge {
+            background: rgba(244, 172, 183, 0.2);
+            color: #d8697a;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .cart-item-img {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid rgba(244, 172, 183, 0.4);
+        }
+        .waiting-time-banner {
+            background: #fff4f6;
+            border: 1px dashed #f4acb7;
+            border-radius: 16px;
+            padding: 16px;
+        }
+        .btn-babypink {
+            background-color: #f4acb7;
+            color: #ffffff;
+            border: none;
+            font-weight: 600;
+            border-radius: 30px;
+            padding: 12px 28px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 18px rgba(244, 172, 183, 0.35);
+        }
+        .btn-babypink:hover {
+            background-color: #e895a2;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        footer {
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand" href="Index.html"><span class="text-babypink">U</span>Chic</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="Index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Fabric.html">Fabrics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Design.html">Design</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Accessories.html">Accessories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="cart-nav-link" href="Cart.html" title="View Custom Order Cart">
+                            <i class="bi bi-bag-heart-fill fs-5"></i>
+                            <span class="cart-badge" id="nav-cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="tag-badge mb-2 d-inline-block">Bespoke Order Review</span>
+                <h1 class="serif-font display-5">Your Custom Order Bag</h1>
+                <p class="text-muted fw-light">Review your selected fabrics, garment designs, embellishments, custom measurements, and estimated tailoring waiting time.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Left Column: Full Order Items & Custom Measurements -->
+                <div class="col-lg-8">
+                    <div class="card-custom p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                            <h4 class="serif-font fs-3 mb-0">Selected Custom Components</h4>
+                            <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="clearCart()">Clear All</button>
+                        </div>
+
+                        <div id="fullCartList"></div>
+
+                        <div class="mt-4 pt-3 border-top d-flex gap-2 flex-wrap">
+                            <a href="Fabric.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3">+ Add Fabrics</a>
+                            <a href="Design.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3">+ Add Design</a>
+                            <a href="Accessories.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3">+ Add Accessories</a>
+                        </div>
+                    </div>
+
+                    <!-- Custom Measurements & Notes Form -->
+                    <div class="card-custom p-4">
+                        <h4 class="serif-font fs-3 mb-3">Custom Fit & Delivery Details</h4>
+                        <form id="customOrderForm" onsubmit="submitCustomOrder(event)">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Full Name *</label>
+                                    <input type="text" class="form-control rounded-pill" id="custName" placeholder="e.g., May Thu" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Phone / WhatsApp *</label>
+                                    <input type="tel" class="form-control rounded-pill" id="custPhone" placeholder="e.g., +95 9..." required>
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <label class="form-label small fw-semibold">Bust (in)</label>
+                                    <input type="number" step="0.5" class="form-control rounded-pill" id="mBust" placeholder="34">
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <label class="form-label small fw-semibold">Waist (in)</label>
+                                    <input type="number" step="0.5" class="form-control rounded-pill" id="mWaist" placeholder="26">
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <label class="form-label small fw-semibold">Hips (in)</label>
+                                    <input type="number" step="0.5" class="form-control rounded-pill" id="mHips" placeholder="36">
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <label class="form-label small fw-semibold">Height (cm)</label>
+                                    <input type="number" class="form-control rounded-pill" id="mHeight" placeholder="160">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">Delivery Address *</label>
+                                    <input type="text" class="form-control rounded-pill" id="custAddress" placeholder="Street, Township, City" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">Tailoring & Placement Instructions</label>
+                                    <textarea class="form-control" rows="3" style="border-radius: 16px;" id="custNotes" placeholder="Tell our tailors where to place your bows/buttons, preferred dress length, or color shade notes..."></textarea>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Column: Order Summary & Waiting Time -->
+                <div class="col-lg-4">
+                    <div class="card-custom p-4 sticky-top" style="top: 100px;">
+                        <h4 class="serif-font fs-3 mb-3">Order Summary</h4>
+
+                        <!-- Waiting Time Box -->
+                        <div class="waiting-time-banner mb-4">
+                            <div class="d-flex align-items-center mb-1">
+                                <i class="bi bi-hourglass-split text-babypink fs-4 me-2"></i>
+                                <span class="fw-bold small text-uppercase text-dark">Estimated Waiting Time</span>
+                            </div>
+                            <div class="fs-4 fw-bold text-dark" id="waitingTimeDisplay">0 Business Days</div>
+                            <p class="small text-muted mb-2" id="readyDateDisplay">Select items to calculate ready date.</p>
+                            
+                            <div class="form-check form-switch mt-2 pt-2 border-top">
+                                <input class="form-check-input" type="checkbox" id="expressSwitch" onchange="renderCartPage()">
+                                <label class="form-check-label small fw-semibold" for="expressSwitch">
+                                    Express Atelier Priority (-3 Days, +$15.00)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2 small">
+                            <span class="text-muted">Fabrics Subtotal:</span>
+                            <span class="fw-semibold" id="subFabrics">$0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 small">
+                            <span class="text-muted">Designs & Tailoring:</span>
+                            <span class="fw-semibold" id="subDesigns">$0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 small">
+                            <span class="text-muted">Accessories & Trims:</span>
+                            <span class="fw-semibold" id="subAccessories">$0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 small" id="expressFeeRow" style="display:none !important;">
+                            <span class="text-muted">Express Priority Fee:</span>
+                            <span class="fw-semibold text-danger">+$15.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3 small border-bottom pb-3">
+                            <span class="text-muted">Standard Courier Delivery:</span>
+                            <span class="fw-semibold text-success">FREE</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="fw-bold fs-6">Total Amount:</span>
+                            <span class="fs-3 fw-bold text-dark" id="grandTotal">$0.00</span>
+                        </div>
+
+                        <button type="submit" form="customOrderForm" class="btn btn-babypink w-100 py-3" id="placeOrderBtn">
+                            Confirm Custom Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal fade" id="orderSuccessModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0" style="border-radius: 22px;">
+                <div class="modal-header bg-babypink text-white border-0" style="border-radius: 22px 22px 0 0;">
+                    <h5 class="modal-title serif-font fs-3"><i class="bi bi-check-circle-fill me-2"></i>Bespoke Order Confirmed!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <p class="mb-2">Thank you, <strong id="confCustomerName"></strong>! Your custom garment request has been sent to our UChic master tailors.</p>
+                    <div class="p-3 bg-light rounded-4 my-3">
+                        <div class="small text-muted">Order Reference</div>
+                        <div class="fw-bold fs-5 mb-2" id="confOrderId">#UCHIC-1024</div>
+                        <div class="small text-muted">Estimated Tailoring & Delivery Waiting Time</div>
+                        <div class="fw-bold text-babypink fs-5" id="confWaitTime"></div>
+                    </div>
+                    <p class="small text-muted mb-0">Our stylist will reach out via WhatsApp/Phone within 2 hours to confirm your measurements.</p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center pb-4">
+                    <a href="Index.html" class="btn btn-babypink">Return to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-4 text-center bg-dark text-light">
+        <div class="container">
+            <p class="mb-0 small tracking-wider">&copy; UChic - Bespoke Online Tailoring. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function getCart() {
+            return JSON.parse(localStorage.getItem('uchic_custom_cart')) || [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('uchic_custom_cart', JSON.stringify(cart));
+            renderCartPage();
+        }
+
+        function changeQty(index, delta) {
+            let cart = getCart();
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart(cart);
+        }
+
+        function removeItem(index) {
+            let cart = getCart();
+            cart.splice(index, 1);
+            saveCart(cart);
+        }
+
+        function clearCart() {
+            localStorage.removeItem('uchic_custom_cart');
+            renderCartPage();
+        }
+
+        function renderCartPage() {
+            const cart = getCart();
+            const listEl = document.getElementById('fullCartList');
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('nav-cart-count').textContent = totalQty;
+
+            let subFabrics = 0;
+            let subDesigns = 0;
+            let subAccessories = 0;
+            let totalWaitDays = 0;
+
+            if (cart.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="bi bi-bag-heart text-babypink" style="font-size: 48px;"></i>
+                        <h5 class="serif-font fs-3 mt-3">Your Custom Order Bag is Empty</h5>
+                        <p class="text-muted small mb-4">Start by choosing a luxurious fabric, a custom silhouette design, or dainty embellishments.</p>
+                        <div class="d-flex justify-content-center gap-2 flex-wrap">
+                            <a href="Fabric.html" class="btn btn-babypink btn-sm">Choose Fabrics</a>
+                            <a href="Design.html" class="btn btn-babypink btn-sm">Choose Design</a>
+                            <a href="Accessories.html" class="btn btn-babypink btn-sm">Choose Accessories</a>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('placeOrderBtn').disabled = true;
+            } else {
+                document.getElementById('placeOrderBtn').disabled = false;
+                listEl.innerHTML = '';
+
+                cart.forEach((item, idx) => {
+                    const lineTotal = item.price * item.qty;
+                    if (item.category === 'Fabric') subFabrics += lineTotal;
+                    if (item.category === 'Design') subDesigns += lineTotal;
+                    if (item.category === 'Accessory') subAccessories += lineTotal;
+                    totalWaitDays += (item.waitDays || 1);
+
+                    listEl.innerHTML += `
+                        <div class="d-flex align-items-center justify-content-between border-bottom py-3 gap-3 flex-wrap">
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="${item.img}" alt="${item.name}" class="cart-item-img">
+                                <div>
+                                    <span class="tag-badge mb-1 d-inline-block">${item.category}</span>
+                                    <h6 class="fw-bold mb-1">${item.name}</h6>
+                                    <div class="small text-muted">$${item.price.toFixed(2)} each &bull; +${item.waitDays} day(s) prep</div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3 ms-auto">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button type="button" class="btn btn-outline-secondary rounded-start-pill" onclick="changeQty(${idx}, -1)">-</button>
+                                    <span class="btn btn-light disabled fw-bold text-dark">${item.qty}</span>
+                                    <button type="button" class="btn btn-outline-secondary rounded-end-pill" onclick="changeQty(${idx}, 1)">+</button>
+                                </div>
+                                <div class="fw-bold text-dark" style="min-width: 70px; text-align: right;">$${lineTotal.toFixed(2)}</div>
+                                <button type="button" class="btn btn-link text-danger p-0" onclick="removeItem(${idx})" title="Remove item">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            // Calculate Waiting Time (Minimum 4 days if items exist, capped realistically)
+            const isExpress = document.getElementById('expressSwitch').checked;
+            let finalDays = cart.length === 0 ? 0 : Math.max(4, totalWaitDays);
+            if (isExpress && cart.length > 0) {
+                finalDays = Math.max(2, finalDays - 3);
+            }
+
+            const expressFee = (isExpress && cart.length > 0) ? 15 : 0;
+            const grandTotal = subFabrics + subDesigns + subAccessories + expressFee;
+
+            document.getElementById('subFabrics').textContent = '$' + subFabrics.toFixed(2);
+            document.getElementById('subDesigns').textContent = '$' + subDesigns.toFixed(2);
+            document.getElementById('subAccessories').textContent = '$' + subAccessories.toFixed(2);
+            
+            const expressRow = document.getElementById('expressFeeRow');
+            if (expressFee > 0) {
+                expressRow.style.setProperty('display', 'flex', 'important');
+            } else {
+                expressRow.style.setProperty('display', 'none', 'important');
+            }
+
+            document.getElementById('grandTotal').textContent = '$' + grandTotal.toFixed(2);
+
+            if (cart.length === 0) {
+                document.getElementById('waitingTimeDisplay').textContent = '0 Business Days';
+                document.getElementById('readyDateDisplay').textContent = 'Add items to see your estimated tailoring schedule.';
+            } else {
+                document.getElementById('waitingTimeDisplay').textContent = `${finalDays} – ${finalDays + 2} Business Days`;
+                const readyDate = new Date();
+                readyDate.setDate(readyDate.getDate() + finalDays + 2);
+                document.getElementById('readyDateDisplay').textContent = 'Estimated Delivery by: ' + readyDate.toDateString();
+            }
+        }
+
+        function submitCustomOrder(event) {
+            event.preventDefault();
+            const cart = getCart();
+            if (cart.length === 0) return;
+
+            const name = document.getElementById('custName').value;
+            const waitText = document.getElementById('waitingTimeDisplay').textContent;
+            const randomOrderNum = '#UCHIC-' + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('confCustomerName').textContent = name;
+            document.getElementById('confOrderId').textContent = randomOrderNum;
+            document.getElementById('confWaitTime').textContent = waitText;
+
+            localStorage.removeItem('uchic_custom_cart');
+            renderCartPage();
+
+            const modal = new bootstrap.Modal(document.getElementById('orderSuccessModal'));
+            modal.show();
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCartPage);
+    </script>
+
+    <script>
+    let activeCart = [];
+
+    function initCartFromUrlOrStorage() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const urlCart = params.get('cart');
+            if (urlCart) {
+                activeCart = JSON.parse(decodeURIComponent(urlCart));
+                try { localStorage.setItem('uchic_custom_cart', JSON.stringify(activeCart)); } catch(e) {}
+                return;
+            }
+            activeCart = JSON.parse(localStorage.getItem('uchic_custom_cart')) || [];
+        } catch (e) {
+            activeCart = [];
+        }
+    }
+
+    function getCart() {
+        return activeCart;
+    }
+
+    function saveCart(cart) {
+        activeCart = cart;
+        try {
+            localStorage.setItem('uchic_custom_cart', JSON.stringify(cart));
+        } catch (e) {}
+        renderCartPage();
+        syncLinksWithCart();
+    }
+
+    function syncLinksWithCart() {
+        const encoded = encodeURIComponent(JSON.stringify(activeCart));
+        document.querySelectorAll('a[href]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && href.includes('.html') && !href.startsWith('http')) {
+                const baseHref = href.split('?')[0].split('#')[0];
+                link.setAttribute('href', `${baseHref}?cart=${encoded}`);
+            }
+        });
+    }
+
+    function changeQty(index, delta) {
+        let cart = getCart();
+        cart[index].qty += delta;
+        if (cart[index].qty <= 0) {
+            cart.splice(index, 1);
+        }
+        saveCart(cart);
+    }
+
+    function removeItem(index) {
+        let cart = getCart();
+        cart.splice(index, 1);
+        saveCart(cart);
+    }
+
+    function clearCart() {
+        saveCart([]);
+    }
+
+    function renderCartPage() {
+        const cart = getCart();
+        const listEl = document.getElementById('fullCartList');
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById('nav-cart-count').textContent = totalQty;
+
+        let subFabrics = 0;
+        let subDesigns = 0;
+        let subAccessories = 0;
+        let totalWaitDays = 0;
+
+        if (cart.length === 0) {
+            listEl.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="bi bi-bag-heart text-babypink" style="font-size: 48px;"></i>
+                    <h5 class="serif-font fs-3 mt-3">Your Custom Order Bag is Empty</h5>
+                    <p class="text-muted small mb-4">Start by choosing a luxurious fabric, a custom silhouette design, or dainty embellishments.</p>
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        <a href="Fabric.html" class="btn btn-babypink btn-sm">Choose Fabrics</a>
+                        <a href="Design.html" class="btn btn-babypink btn-sm">Choose Design</a>
+                        <a href="Accessories.html" class="btn btn-babypink btn-sm">Choose Accessories</a>
+                    </div>
+                </div>
+            `;
+            document.getElementById('placeOrderBtn').disabled = true;
+        } else {
+            document.getElementById('placeOrderBtn').disabled = false;
+            listEl.innerHTML = '';
+
+            cart.forEach((item, idx) => {
+                const lineTotal = item.price * item.qty;
+                if (item.category === 'Fabric') subFabrics += lineTotal;
+                if (item.category === 'Design') subDesigns += lineTotal;
+                if (item.category === 'Accessory') subAccessories += lineTotal;
+                totalWaitDays += (item.waitDays || 1);
+
+                listEl.innerHTML += `
+                    <div class="d-flex align-items-center justify-content-between border-bottom py-3 gap-3 flex-wrap">
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="${item.img}" alt="${item.name}" class="cart-item-img">
+                            <div>
+                                <span class="tag-badge mb-1 d-inline-block">${item.category}</span>
+                                <h6 class="fw-bold mb-1">${item.name}</h6>
+                                <div class="small text-muted">$${item.price.toFixed(2)} each &bull; +${item.waitDays} day(s) prep</div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 ms-auto">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <button type="button" class="btn btn-outline-secondary rounded-start-pill" onclick="changeQty(${idx}, -1)">-</button>
+                                <span class="btn btn-light disabled fw-bold text-dark">${item.qty}</span>
+                                <button type="button" class="btn btn-outline-secondary rounded-end-pill" onclick="changeQty(${idx}, 1)">+</button>
+                            </div>
+                            <div class="fw-bold text-dark" style="min-width: 70px; text-align: right;">$${lineTotal.toFixed(2)}</div>
+                            <button type="button" class="btn btn-link text-danger p-0" onclick="removeItem(${idx})" title="Remove item">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        const isExpress = document.getElementById('expressSwitch').checked;
+        let finalDays = cart.length === 0 ? 0 : Math.max(4, totalWaitDays);
+        if (isExpress && cart.length > 0) {
+            finalDays = Math.max(2, finalDays - 3);
+        }
+
+        const expressFee = (isExpress && cart.length > 0) ? 15 : 0;
+        const grandTotal = subFabrics + subDesigns + subAccessories + expressFee;
+
+        document.getElementById('subFabrics').textContent = '$' + subFabrics.toFixed(2);
+        document.getElementById('subDesigns').textContent = '$' + subDesigns.toFixed(2);
+        document.getElementById('subAccessories').textContent = '$' + subAccessories.toFixed(2);
+        
+        const expressRow = document.getElementById('expressFeeRow');
+        if (expressFee > 0) {
+            expressRow.style.setProperty('display', 'flex', 'important');
+        } else {
+            expressRow.style.setProperty('display', 'none', 'important');
+        }
+
+        document.getElementById('grandTotal').textContent = '$' + grandTotal.toFixed(2);
+
+        if (cart.length === 0) {
+            document.getElementById('waitingTimeDisplay').textContent = '0 Business Days';
+            document.getElementById('readyDateDisplay').textContent = 'Add items to see your estimated tailoring schedule.';
+        } else {
+            document.getElementById('waitingTimeDisplay').textContent = `${finalDays} – ${finalDays + 2} Business Days`;
+            const readyDate = new Date();
+            readyDate.setDate(readyDate.getDate() + finalDays + 2);
+            document.getElementById('readyDateDisplay').textContent = 'Estimated Delivery by: ' + readyDate.toDateString();
+        }
+    }
+
+    function submitCustomOrder(event) {
+        event.preventDefault();
+        const cart = getCart();
+        if (cart.length === 0) return;
+
+        const name = document.getElementById('custName').value;
+        const waitText = document.getElementById('waitingTimeDisplay').textContent;
+        const randomOrderNum = '#UCHIC-' + Math.floor(1000 + Math.random() * 9000);
+
+        document.getElementById('confCustomerName').textContent = name;
+        document.getElementById('confOrderId').textContent = randomOrderNum;
+        document.getElementById('confWaitTime').textContent = waitText;
+
+        saveCart([]);
+
+        const modal = new bootstrap.Modal(document.getElementById('orderSuccessModal'));
+        modal.show();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        initCartFromUrlOrStorage();
+        renderCartPage();
+        syncLinksWithCart();
+    });
+</script>
+</body>
+</html>
